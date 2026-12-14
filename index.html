@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142d45"><title>Personal Expense Tracker</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="logo">₱</div><div><h1>Personal Expense Tracker</h1><p>Keep track of where your money goes</p></div></header>
+<main>
+<section class="hero"><div><small>TOTAL EXPENSES</small><h2 id="grandTotal">₱0.00</h2><p id="expenseCount">0 expenses recorded</p></div><span class="hero-logo">₱</span></section>
+<h2>Expense categories</h2>
+<section class="categories">
+<article class="food"><span>🍔</span><p>Food</p><b id="foodTotal">₱0.00</b></article>
+<article class="transport"><span>🚌</span><p>Transportation</p><b id="transportTotal">₱0.00</b></article>
+<article class="school"><span>📚</span><p>School Expenses</p><b id="schoolTotal">₱0.00</b></article>
+<article class="other"><span>🛍️</span><p>Other Expenses</p><b id="otherTotal">₱0.00</b></article>
+</section>
+<section class="panel">
+<h2>Add an expense</h2>
+<form id="expenseForm">
+<label for="description">Expense description</label><input id="description" maxlength="70" placeholder="e.g. Lunch, jeepney fare" required>
+<div class="formrow"><div><label for="category">Category</label><select id="category"><option>Food</option><option>Transportation</option><option>School Expenses</option><option>Other Expenses</option></select></div>
+<div><label for="amount">Amount (PHP)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div>
+<label for="expenseDate">Date</label><input id="expenseDate" type="date" required>
+<button type="submit">＋ Add expense</button><p id="formMessage" role="status"></p>
+</form></section>
+<section class="panel"><div class="history-head"><h2>Expense history</h2><button id="clearAllButton" class="clear" type="button">Clear all</button></div>
+<div id="emptyState" class="empty">🧾<p>No expenses yet. Add your first expense above.</p></div>
+<div class="tablewrap"><table id="expenseTable" hidden><thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Amount</th><th></th></tr></thead><tbody id="expenseList"></tbody></table></div>
+</section><p class="note">Your entries are saved in this browser on this device.</p>
+</main><footer>Personal Expense Tracker · PHP (₱)</footer>
+<script src="app.js"></script><script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(console.error)); }</script></body></html>
